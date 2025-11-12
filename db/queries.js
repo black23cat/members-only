@@ -1,0 +1,28 @@
+const pool = require('./pool');
+
+async function getUsername(username) {
+  const { rows } = await pool.query('SELECT * FROM users WHERE username = $1', [
+    username,
+  ]);
+  return rows[0];
+}
+
+async function getEmail(email) {
+  const { rows } = await pool.query('SELECT * FROM users WHERE email = $1', [
+    email,
+  ]);
+  return rows[0];
+}
+
+async function registerUser(firstname, lastname, email, username, password) {
+  await pool.query(
+    'INSERT INTO users(firstname, lastname, email, username,  password, isMember, isAdmin) VALUES(($1),($2),($3),($4),($5),($6),($7))',
+    [firstname, lastname, email, username, password, false, false]
+  );
+}
+
+module.exports = {
+  getUsername,
+  getEmail,
+  registerUser,
+};

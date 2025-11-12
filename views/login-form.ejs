@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head', {title: 'Sign In'}) %>
+  <body>
+    <form action="/login" method="post">
+      <h1>Login</h1>
+      <p>
+        <label for="username">Username : </label>
+        <input type="text" name="username" id="username" />
+      </p>
+      <p>
+        <label for="password">Password : </label>
+        <input type="time" name="password" id="password" />
+      </p>
+      <p>
+        <button type="submit">Confirm</button>
+      </p>
+    </form>
+  </body>
+</html>
