@@ -1,5 +1,5 @@
 const queries = require('../db/queries');
-const bcrypt = require('bcryptjs');
+const hashPassword = require('../validators/passwordService').hashPassword;
 const authValidator = require('../validators/authValidator');
 const { validationResult, matchedData } = require('express-validator');
 
@@ -18,7 +18,7 @@ async function handleSignUp(req, res, next) {
   try {
     // if no errors from user input, register user to db
     const { firstname, lastname, email, username, password } = matchedData(req);
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await hashPassword(password);
     await queries.registerUser(
       firstname,
       lastname,
