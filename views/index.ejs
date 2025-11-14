@@ -1,6 +1,12 @@
 <html lang="en">
   <%- include('./partials/head', {title}) %>
   <body>
+    <% if(!locals.user){ %>
+    <a href="/log-in">Login</a>
     <a href="/sign-up">Sign Up</a>
+    <% } else{ %>
+    <h1>Hello, <%= user.firstname %> <%= user.lastname %></h1>
+    <a href="/log-out">Log Out</a>
+    <% }%>
   </body>
 </html>

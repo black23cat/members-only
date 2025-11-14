@@ -21,8 +21,24 @@ async function registerUser(firstname, lastname, email, username, password) {
   );
 }
 
+async function findUser(username) {
+  const { rows } = await pool.query('SELECT * FROM users WHERE username = $1', [
+    username,
+  ]);
+  return rows[0];
+}
+
+async function findUserById(userId) {
+  const { rows } = await pool.query('SELECT * FROM users WHERE id = $1', [
+    userId,
+  ]);
+  return rows[0];
+}
+
 module.exports = {
   getUsername,
   getEmail,
   registerUser,
+  findUser,
+  findUserById,
 };

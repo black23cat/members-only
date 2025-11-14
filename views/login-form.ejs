@@ -1,20 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('./partials/head', {title: 'Sign In'}) %>
-  <body>
-    <form action="/login" method="post">
-      <h1>Login</h1>
-      <p>
-        <label for="username">Username : </label>
-        <input type="text" name="username" id="username" />
-      </p>
-      <p>
-        <label for="password">Password : </label>
-        <input type="time" name="password" id="password" />
-      </p>
-      <p>
-        <button type="submit">Confirm</button>
-      </p>
-    </form>
-  </body>
+<%- include('./partials/head', {title: 'Sign In'}) %>
+
+<body>
+  <%- include('./partials/header') %>
+  <%if(errors && errors.length > 0){ %>
+  <ul>
+    <li><%= errors[0] %></li>
+  </ul>
+  <% }%>
+  <form action="/log-in" method="post">
+    <h1>Login</h1>
+    <p>
+      <label for="username">Username : </label>
+      <input type="text" name="username" id="username" required />
+    </p>
+    <p>
+      <label for="password">Password : </label>
+      <input type="password" name="password" id="password" required />
+    </p>
+    <p>
+      <button type="submit">Confirm</button>
+    </p>
+  </form>
+</body>
+
 </html>

@@ -4,6 +4,9 @@ const authValidator = require('../validators/authValidator');
 const { validationResult, matchedData } = require('express-validator');
 
 async function signUpGet(req, res) {
+  if (req.user) {
+    return res.redirect('/');
+  }
   res.render('signup-form', { title: 'Sign Up' });
 }
 
