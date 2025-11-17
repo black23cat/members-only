@@ -1,5 +1,6 @@
 const { body } = require('express-validator');
 const queries = require('../db/queries');
+require('dotenv').config();
 
 const userSignUpValidation = [
   // Validate and sanitize user sign up forms
@@ -73,6 +74,7 @@ const newMessageValidation = [
     .trim()
     .notEmpty()
     .escape()
+    .isLength({ min: 1, max: 50 })
     .withMessage('Title must be between 1-50 characters.'),
   body('message')
     .trim()
@@ -82,4 +84,26 @@ const newMessageValidation = [
     .withMessage('Message must be between 1-300 characters.'),
 ];
 
-module.exports = { userSignUpValidation, newMessageValidation };
+const secretKeysValidation = [
+  body('keys')
+    .trim()
+    .notEmpty()
+    .escape()
+    .isLength({ min: 1, max: 50 })
+    .withMessage('Keys must be between 1-50 characters.')
+    .custom((value) => {
+      const memberKeys = process.env.MEMBER_SECRET_KEYS;
+      const adminKeys = process.env.ADMIN_SECRET_KEYS;
+      console.log(memberKeys === value, adminKeys === value);
+      if (value === memberKeys || value === adminKeys) {
+        return true;
+      }
+      throw new Error('Invalid Keys.');
+    }),
+];
+
+module.exports = {
+  userSignUpValidation,
+  newMessageValidation,
+  secretKeysValidation,
+};

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head', {title}) %>
+
+<body>
+  <%- include('./partials/header') %>
+  <%- include('./partials/errors') %>
+  <form action="/member-subs" method="post">
+    <h1>Enter Secret Keys</h1>
+    <p>
+      <label for="keys">Keys : </label>
+      <input type="text" name="keys" id="keys" required />
+    </p>
+    <p>
+      <button type="submit">Confirm</button>
+    </p>
+  </form>
+</body>
+
+</html>

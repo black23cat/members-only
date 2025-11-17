@@ -47,6 +47,17 @@ async function addNewMessage(title, message, userId) {
   );
 }
 
+async function setMember(userId) {
+  await pool.query('UPDATE users SET ismember = true WHERE id=$1', [userId]);
+}
+
+async function setAdmin(userId) {
+  await pool.query(
+    'UPDATE users SET ismember = true, isadmin = true WHERE id=$1',
+    [userId]
+  );
+}
+
 module.exports = {
   getUsername,
   getEmail,
@@ -55,4 +66,6 @@ module.exports = {
   findUserById,
   getAllMessages,
   addNewMessage,
+  setAdmin,
+  setMember,
 };
