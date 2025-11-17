@@ -68,4 +68,18 @@ const userSignUpValidation = [
   }),
 ];
 
-module.exports = { userSignUpValidation };
+const newMessageValidation = [
+  body('title')
+    .trim()
+    .notEmpty()
+    .escape()
+    .withMessage('Title must be between 1-50 characters.'),
+  body('message')
+    .trim()
+    .notEmpty()
+    .escape()
+    .isLength({ min: 1, max: 300 })
+    .withMessage('Message must be between 1-300 characters.'),
+];
+
+module.exports = { userSignUpValidation, newMessageValidation };

@@ -1,8 +1,10 @@
 const express = require('express');
 const path = require('node:path');
+const indexRouter = require('./routes/indexRouter');
 const signUpRouter = require('./routes/signUpRouter');
 const loginRouter = require('./routes/loginRouter');
 const logoutRouter = require('./routes/logoutRouter');
+const newMessageRouter = require('./routes/newMessageRouter');
 // Import required library for user sessions
 const pgPool = require('./db/pool');
 const expressSession = require('express-session');
@@ -37,13 +39,11 @@ app.use(
 );
 app.use(passport.session());
 
-app.get('/', (req, res) => {
-  res.render('index', { title: 'Index', user: req.user });
-});
-
+app.use(indexRouter);
 app.use(signUpRouter);
 app.use(loginRouter);
 app.use(logoutRouter);
+app.use(newMessageRouter);
 
 app.listen(PORT, (err) => {
   if (err) {

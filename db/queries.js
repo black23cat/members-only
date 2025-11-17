@@ -35,10 +35,24 @@ async function findUserById(userId) {
   return rows[0];
 }
 
+async function getAllMessages() {
+  const { rows } = await pool.query('SELECT * FROM messages');
+  return rows;
+}
+
+async function addNewMessage(title, message, userId) {
+  await pool.query(
+    'INSERT INTO messages (message_title, message, user_id) VALUES ($1, $2, $3)',
+    [title, message, userId]
+  );
+}
+
 module.exports = {
   getUsername,
   getEmail,
   registerUser,
   findUser,
   findUserById,
+  getAllMessages,
+  addNewMessage,
 };

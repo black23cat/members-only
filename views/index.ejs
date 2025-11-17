@@ -1,12 +1,40 @@
 <html lang="en">
-  <%- include('./partials/head', {title}) %>
-  <body>
-    <% if(!locals.user){ %>
-    <a href="/log-in">Login</a>
-    <a href="/sign-up">Sign Up</a>
-    <% } else{ %>
-    <h1>Hello, <%= user.firstname %> <%= user.lastname %></h1>
-    <a href="/log-out">Log Out</a>
-    <% }%>
-  </body>
+<%- include('./partials/head', {title}) %>
+
+<body>
+  <% let greetings = 'Hello, '; %>
+  <% if(!locals.user){ %>
+  <% greetings += 'Stranger' %>
+  <% } else{ %>
+  <% greetings += `${user.firstname} ${user.lastname}` %>
+  <% }%>
+  <%- include('./partials/header') %>
+  <h1><%= greetings %></h1>
+  <% if(locals.user){ %>
+  <a href="/new-message">Add new message</a>
+  <% } %>
+  <div class="message-cards-container">
+    <% if(locals.messages && locals.messages.length > 0 ){ %>
+    <% messages.forEach(message => {%>
+    <div class="card">
+      <h3><%= message.message_title %></h3>
+      <p><%= message.message %></p>
+      <p class="author">
+        <% if(!user || !user.ismember){ %>
+        <%= 'Anonymous' %>
+        <% }else if(user.ismember){ %>
+        <%= `${user.firstname} ${user.lastname}` %>
+        <% } %>
+      </p>
+      <% if(user && user.isadmin){  %>
+      <a href="">Delete message</a>
+      <% } %>
+    </div>
+    <% }) %>
+    <% } else { %>
+    <h3>No message to display.</h3>
+    <% } %>
+  </div>
+</body>
+
 </html>

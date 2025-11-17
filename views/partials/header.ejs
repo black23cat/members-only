@@ -1,0 +1,16 @@
+<header>
+  <nav>
+    <div class="header-icon">
+      <a href="/">Club Icon Placeholder</a>
+    </div>
+    <div class="header-links">
+      <% if(locals.user || locals.isLogin) { %>
+      <a href="">Become VIP</a>
+      <a href="/log-out">Logout</a>
+      <%} else{ %>
+      <a href="/log-in">Login</a>
+      <a href="/sign-up">Sign Up</a>
+      <%} %>
+    </div>
+  </nav>
+</header>
