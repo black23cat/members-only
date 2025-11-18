@@ -32,7 +32,18 @@ async function handleNewMessagePost(req, res, next) {
   }
 }
 
+async function deleteMessagePost(req, res, next) {
+  try {
+    const { messageId } = req.params;
+    await queries.deleteMessage(messageId);
+    res.redirect('/');
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   newMessageGet,
   newMessagePost: [newMessageValidator, handleNewMessagePost],
+  deleteMessagePost,
 };

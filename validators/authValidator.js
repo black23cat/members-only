@@ -94,7 +94,6 @@ const secretKeysValidation = [
     .custom((value) => {
       const memberKeys = process.env.MEMBER_SECRET_KEYS;
       const adminKeys = process.env.ADMIN_SECRET_KEYS;
-      console.log(memberKeys === value, adminKeys === value);
       if (value === memberKeys || value === adminKeys) {
         return true;
       }

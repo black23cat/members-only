@@ -11,7 +11,7 @@
   <%- include('./partials/header') %>
   <h1><%= greetings %></h1>
   <% if(locals.user){ %>
-  <a href="/new-message">Add new message</a>
+  <a href="/message/new">Add new message</a>
   <% } %>
   <div class="message-cards-container">
     <% if(locals.messages && locals.messages.length > 0 ){ %>
@@ -19,7 +19,7 @@
     <div class="card">
       <h3><%= message.message_title %></h3>
       <p><%= message.message %></p>
-      <p class="author">
+      <p class="author">Posted by :
         <% if(!user || !user.ismember){ %>
         <%= 'Anonymous' %>
         <% }else if(user.ismember){ %>
@@ -27,7 +27,9 @@
         <% } %>
       </p>
       <% if(user && user.isadmin){  %>
-      <a href="">Delete message</a>
+      <form action="/message/<%= message.id %>/delete" method="post">
+        <p><button type="submit">Delete Message</button></p>
+      </form>
       <% } %>
     </div>
     <% }) %>
