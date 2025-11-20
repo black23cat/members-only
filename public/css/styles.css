@@ -193,6 +193,18 @@ form textarea:focus {
   outline: none;
 }
 
+form p.login-redirect,
+form p.signup-redirect {
+  margin: var(--space-s) 0;
+  color: var(--font-clr-secondary);
+}
+
+form p.login-redirect a,
+form p.signup-redirect a {
+  text-decoration: underline 2px var(--header-bdr-clr);
+  text-underline-offset: 5px;
+}
+
 form p button {
   margin: var(--space-m) 0;
 }
