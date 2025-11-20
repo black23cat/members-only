@@ -7,18 +7,18 @@ DROP TABLE IF EXISTS users;
 
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
-  firstname varchar ( 50 )
+  firstname varchar ( 55 )
   ,
-  lastname varchar (50),
+  lastname varchar (55),
   email varchar ( 255 ),
-  username varchar (30),
+  username varchar (35),
   password TEXT,
   isMember boolean,
   isAdmin boolean 
 );
 CREATE TABLE IF NOT EXISTS messages (
   id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  message_title varchar (50),
+  message_title varchar (55),
   message TEXT,
   date_added TIMESTAMPTZ DEFAULT NOW(),
   user_id TEXT

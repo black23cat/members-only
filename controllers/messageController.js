@@ -7,10 +7,9 @@ async function newMessageGet(req, res) {
   if (!req.user) {
     return res.redirect('/');
   }
-  console.log(req.isAuthenticated());
   res.render('new-message-form', {
     title: 'New Message',
-    isLogin: req.isAuthenticated(),
+    user: req.user,
   });
 }
 

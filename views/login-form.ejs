@@ -11,17 +11,19 @@
   <% }%>
   <form action="/log-in" method="post">
     <h1>Login</h1>
-    <p>
-      <label for="username">Username : </label>
-      <input type="text" name="username" id="username" required />
-    </p>
-    <p>
-      <label for="password">Password : </label>
-      <input type="password" name="password" id="password" required />
-    </p>
-    <p>
-      <button type="submit">Confirm</button>
-    </p>
+    <div class="input-wrapper">
+      <p>
+        <label for="username">Username </label>
+        <input type="text" name="username" id="username" autocomplete="username" required />
+      </p>
+      <p>
+        <label for="password">Password </label>
+        <input type="password" name="password" id="password" required />
+      </p>
+      <p>
+        <button type="submit">Confirm</button>
+      </p>
+    </div>
   </form>
 </body>
 

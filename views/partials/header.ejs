@@ -1,16 +1,23 @@
 <header>
   <nav>
     <div class="header-icon">
-      <a href="/">Club Icon Placeholder</a>
+      <a href="/">
+        <h1>Odin <span>Club</span></h1>
+      </a>
     </div>
     <div class="header-links">
-      <% if(locals.user || locals.isLogin) { %>
-      <a href="/member-subs">Become VIP</a>
-      <a href="/log-out">Logout</a>
-      <%} else{ %>
+      <% if(!locals.user) { %>
       <a href="/log-in">Login</a>
       <a href="/sign-up">Sign Up</a>
+      <%} else if(!locals.user.ismember){ %>
+      <a href="/member-subs">Become a VIP</a>
+      <a href="/log-out">Logout</a>
+      <% }else{ %>
+      <p>Thanks for joining our VIP</p>
+      <a href="/log-out">Logout</a>
       <%} %>
     </div>
   </nav>
 </header>
+
+<div class="section-splitter"></div>
