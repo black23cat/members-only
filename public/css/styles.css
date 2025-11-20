@@ -46,6 +46,7 @@ header {
 
 header nav,
 section.main,
+section.error,
 form {
   width: clamp(300px, 85vw, 1300px);
   margin: 0 auto;
@@ -149,18 +150,7 @@ div.message-cards-container div.card p:nth-child(n + 3) {
   color: var(--font-clr-secondary);
 }
 
-/* section.main a {
-  border-radius: 10px;
-  background-color: var(--header-bdr-clr);
-  padding: var(--space-xxs) var(--space-l);
-}
-
-section.main a:hover {
-  opacity: 0.8;
-} */
-
 form {
-  /* border: 1px solid red; */
   margin: var(--space-m) auto;
 }
 
@@ -215,6 +205,27 @@ div.message-cards-container div.card form.message-delete {
   width: 18px;
   margin: 0;
   border: none;
+}
+
+section.error {
+  text-align: center;
+  margin: var(--space-l) auto;
+}
+
+section.error h1 {
+  font-size: var(--font-size-4xl);
+  margin: var(--space-s) 0;
+}
+
+section.error h3 {
+  margin: var(--space-l) 0;
+}
+
+section.error a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--header-bdr-clr);
+  text-underline-offset: 6px;
 }
 
 @media screen and (min-width: 576px) {

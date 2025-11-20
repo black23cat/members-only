@@ -7,6 +7,7 @@ const loginRouter = require('./routes/loginRouter');
 const logoutRouter = require('./routes/logoutRouter');
 const messageRouter = require('./routes/messageRouter');
 const memberSubsRouter = require('./routes/memberSubsRouter');
+const errorRouter = require('./routes/errorRouter');
 // Import required library for user sessions
 const pgPool = require('./db/pool');
 const expressSession = require('express-session');
@@ -47,6 +48,7 @@ app.use(loginRouter);
 app.use(logoutRouter);
 app.use(messageRouter);
 app.use(memberSubsRouter);
+app.use(errorRouter);
 
 app.listen(PORT, (err) => {
   if (err) {
