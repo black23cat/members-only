@@ -4,12 +4,13 @@
 
 <body>
   <%- include('./partials/header') %>
-  <%if(errors && errors.length > 0){ %>
-  <ul>
-    <li><%= errors[0] %></li>
-  </ul>
-  <% }%>
+
   <form action="/log-in" method="post">
+    <%if(errors && errors.length > 0){ %>
+    <ul class="errors">
+      <li><%= errors[0] %></li>
+    </ul>
+    <% }%>
     <h1>Login</h1>
     <div class="input-wrapper">
       <p>

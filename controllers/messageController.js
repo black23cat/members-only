@@ -18,6 +18,7 @@ async function handleNewMessagePost(req, res, next) {
   if (!errors.isEmpty()) {
     return res.status(400).render('new-message-form', {
       title: 'New Message',
+      user: req.user,
       errors: errors.array(),
     });
   }

@@ -228,6 +228,27 @@ section.error a {
   text-underline-offset: 6px;
 }
 
+ul.errors {
+  border: 4px solid #ff1e1e;
+  background-color: #ffb8b8;
+  color: #1b1b1b;
+  border-radius: 10px;
+  width: 300px;
+  padding: var(--space-xs);
+  margin-bottom: var(--space-s);
+}
+
+ul.errors li {
+  display: flex;
+  list-style: disc inside;
+  margin-bottom: var(--space-xs);
+}
+li::before {
+  content: '•';
+  color: #1b1b1b;
+  padding-right: var(--space-xs);
+}
+
 @media screen and (min-width: 576px) {
   header nav {
     flex-direction: row;
