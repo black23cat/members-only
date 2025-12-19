@@ -1,4 +1,4 @@
-const queries = require('../db/queries');
+const queries = require('../lib/queries');
 
 async function indexGet(req, res, next) {
   try {

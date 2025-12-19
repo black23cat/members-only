@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Messages {
+  id           Int       @id @default(autoincrement())
+  messageTitle String    @unique @map("message_title") @db.VarChar(55)
+  message      String
+  dateAdded    DateTime? @default(now()) @map("date_added") @db.Timestamptz(6)
+  userId       Int       @map("user_id")
+  user         Users     @relation(fields: [userId], references: [id])
+
+  @@map("messages")
+}
+
+model Users {
+  id        Int        @id @default(autoincrement())
+  firstname String?    @db.VarChar(55)
+  lastname  String?    @db.VarChar(55)
+  email     String     @unique @db.VarChar(255)
+  username  String     @unique @db.VarChar(35)
+  password  String
+  ismember  Boolean?   @default(false)
+  isadmin   Boolean?   @default(false)
+  messages  Messages[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}

@@ -1,4 +1,4 @@
-const queries = require('../db/queries');
+const queries = require('../lib/queries');
 const { validationResult, matchedData } = require('express-validator');
 const newMessageValidator =
   require('../validators/authValidator').newMessageValidation;

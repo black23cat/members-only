@@ -9,9 +9,9 @@ const messageRouter = require('./routes/messageRouter');
 const memberSubsRouter = require('./routes/memberSubsRouter');
 const errorRouter = require('./routes/errorRouter');
 // Import required library for user sessions
-const pgPool = require('./db/pool');
+const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
+const { prisma } = require('./lib/prisma.js');
 const expressSession = require('express-session');
-const pgSession = require('connect-pg-simple')(expressSession);
 const passport = require('passport');
 require('dotenv').config();
 require('./config/passport');
@@ -27,10 +27,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   //Configure required session options
   expressSession({
-    store: new pgSession({
-      pool: pgPool,
-      tableName: 'user_session',
-      createTableIfMissing: true,
+    store: new PrismaSessionStore(prisma, {
+      checkPeriod: 2 * 60 * 1000, //ms
+      dbRecordIdIsSessionId: true,
+      dbRecordIdFunction: undefined,
     }),
     secret: process.env.COOKIE_SECRET,
     resave: false,

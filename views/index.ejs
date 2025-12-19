@@ -1,54 +1,52 @@
 <html lang="en">
-<%- include('./partials/head', {title}) %>
+  <%- include('./partials/head', {title}) %>
 
-<body>
-  <% let greetings = ''; %>
-  <% if(!locals.user){ %>
-  <% greetings += 'Stranger' %>
-  <% } else{ %>
-  <% greetings += `${user.firstname} ${user.lastname}` %>
-  <% }%>
-  <%- include('./partials/header') %>
-  <section class="main">
-    <h2>Hello, <br>
-      <%= greetings %>
-    </h2>
-    <div class="message-cards-container">
-      <% if(locals.messages && locals.messages.length > 0 ){ %>
-      <% messages.forEach(message => {%>
-      <div class="card">
-        <h3><%= message.message_title %></h3>
-        <p><%= message.message %></p>
-        <p class="author">Posted by :
-          <% if(!user || !user.ismember){ %>
-          <%= 'Anonymous' %>
-          <% }else if(user.ismember){ %>
-          <%= `${user.firstname} ${user.lastname}` %>
+  <body>
+    <% let greetings = ''; %> <% if(!locals.user){ %> <% greetings += 'Stranger'
+    %> <% } else{ %> <% greetings += `${user.firstname} ${user.lastname}` %> <%
+    }%> <%- include('./partials/header') %>
+    <section class="main">
+      <h2>
+        Hello, <br />
+        <%= greetings %>
+      </h2>
+      <div class="message-cards-container">
+        <% if(locals.messages && locals.messages.length > 0 ){ %> <%
+        messages.forEach(message => {%>
+        <div class="card">
+          <h3><%= message.messageTitle %></h3>
+          <p><%= message.message %></p>
+          <p class="author">
+            Posted by : <% if(!user || !user.ismember){ %> <%= 'Anonymous' %> <%
+            }else if(user.ismember){ %> <%= `${user.firstname} ${user.lastname}`
+            %> <% } %>
+          </p>
+          <p class="date">
+            Posted on : <% if(!user || !user.ismember){ %> <%= 'Hidden' %> <%
+            }else if(user.ismember){ %> <% const date = new
+            Date(message.dateAdded) %> <%=
+            `${date.getDate()}-${date.getMonth()+1}-${date.getFullYear()}` %> <%
+            } %>
+          </p>
+          <% if(user && user.isadmin){ %>
+          <form
+            class="message-delete"
+            action="/message/<%= message.id %>/delete"
+            method="post"
+          >
+            <button type="submit">
+              <img src="/images/delete.png" width="18px" alt="Delete Message" />
+            </button>
+          </form>
           <% } %>
-        </p>
-        <p class="date"> Posted on :
-          <% if(!user || !user.ismember){ %>
-          <%= 'Hidden' %>
-          <% }else if(user.ismember){ %>
-          <% const date = new Date(message.date_added) %>
-          <%= `${date.getDate()}-${date.getMonth()+1}-${date.getFullYear()}` %>
-          <% } %>
-        </p>
-        <% if(user && user.isadmin){  %>
-        <form class='message-delete' action="/message/<%= message.id %>/delete" method="post">
-          <button type="submit"><img src="/images/delete.png" width="18px" alt="Delete Message"></button>
-        </form>
+        </div>
+        <% }) %> <% } else { %>
+        <h3>No message to display.</h3>
         <% } %>
       </div>
-      <% }) %>
-      <% } else { %>
-      <h3>No message to display.</h3>
+      <% if(locals.user){ %>
+      <a href="/message/new">Add new message</a>
       <% } %>
-    </div>
-    <% if(locals.user){ %>
-    <a href="/message/new">Add new message</a>
-    <% } %>
-  </section>
-</body>
-
+    </section>
+  </body>
 </html>
