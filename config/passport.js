@@ -1,6 +1,6 @@
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
-const queries = require('../db/queries');
+const queries = require('../lib/queries');
 const comparePassword =
   require('../validators/passwordService').comparePassword;
 
@@ -21,6 +21,7 @@ const verifyCallback = async (username, password, done) => {
 };
 
 passport.use(new LocalStrategy(verifyCallback));
+
 passport.serializeUser((user, done) => {
   done(null, user.id);
 });

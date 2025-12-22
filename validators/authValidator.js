@@ -1,5 +1,5 @@
 const { body } = require('express-validator');
-const queries = require('../db/queries');
+const queries = require('../lib/queries');
 require('dotenv').config();
 
 const userSignUpValidation = [
